@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>WaveBoard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/chat.css" />
+  </head>
+  <body>
+    <!-- Écran d'accueil -->
+    <div class="fp">
+      <div class="fp-logo"></div>
+      <h2 class="fp-text">
+        Welcome to our board app!<br />
+        We offer you the privilege to write anything you want. Tell a friend if
+        he needs advices and invite him into this collaborative app!
+      </h2>
+      <div class="fp-btn">Try It!</div>
+    </div>
+
+    <!-- Application -->
+    <h1>WaveBoard</h1>
+
+    <!-- Outils de dessin -->
+    <div id="toolbar">
+      <!-- Sélecteur de couleur -->
+      <label for="colorPicker">🎨 Couleur :</label>
+      <input type="color" id="colorPicker" value="#000000" />
+
+      <!-- Taille du pinceau -->
+      <label for="brushSize">✏️ Taille :</label>
+      <select id="brushSize">
+        <option value="2">Fin</option>
+        <option value="5" selected>Moyen</option>
+        <option value="10">Épais</option>
+        <option value="20">Très épais</option>
+      </select>
+
+      <!-- Outils -->
+      <button id="pen" class="tool-btn active">🖊️ Pinceau</button>
+      <button id="eraser" class="tool-btn">🩹 Gomme</button>
+      <button id="clearBoard" class="tool-btn">🗑️ Clear</button>
+    </div>
+
+    <!-- Zone de dessin -->
+    <canvas id="canvas"></canvas>
+
+    <!-- Chat -->
+    <div class="chatWidget">
+      <div class="chatHead">
+        <form id="form">
+          <label id="chatMembers">Name:</label>
+          <input
+            type="text"
+            id="newTxtUser"
+            placeholder="Tape ton nom"
+            autocomplete="off"
+          />
+          <button id="btnSend1" type="submit" class="btn">Send</button>
+        </form>
+      </div>
+      <div class="chatBody" id="chatB"></div>
+      <form>
+        <input type="text" class="msgBox" id="txtChatMsg" />
+        <button id="btnSend" title="Send" class="btn">Send</button>
+      </form>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/script.js"></script>
+    <script src="/js/chat.js"></script>
+    <script src="/js/board.js"></script>
+  </body>
+</html>

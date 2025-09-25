@@ -1,0 +1,166 @@
+@font-face {
+  font-family: "montserrat";
+  src: url("./fonts/newItalic.woff2");
+}
+@font-face {
+  font-family: "brush";
+  src: url("./fonts/graceland_2/Graceland.otf");
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#b7eec3, #bdcede);
+  font-family: montserrat, sans-serif;
+}
+
+h1 {
+  text-align: center;
+  font-family: brush, cursive;
+}
+
+/* ====== CANVAS ====== */
+#canvas {
+  display: none; /* caché au départ */
+  margin: 0 auto;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+
+/* ====== COULEURS (pastilles rapides) ====== */
+.dot {
+  height: 25px;
+  width: 25px;
+  margin-right: 15px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  cursor: pointer;
+}
+.span {
+  position: absolute;
+  top: 30px;
+  left: 50px;
+}
+
+/* ====== ECRAN D’ACCUEIL ====== */
+.fp {
+  display: none; /* caché au départ */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+
+  background: linear-gradient(135deg, skyblue, mediumpurple);
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  text-align: center;
+
+  z-index: 1000;
+  transition: top 1.2s ease;
+}
+
+.fp-logo {
+  background: url("/img/df.png") center/contain no-repeat;
+  width: 200px;
+  height: 200px;
+}
+
+.fp-btn {
+  width: 200px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: black;
+  color: #b6f2c6;
+  border-radius: 12px;
+  font-size: 20px;
+  font-weight: bold;
+
+  transition: transform ease 0.3s, background 0.3s;
+  cursor: pointer;
+  z-index: 103;
+}
+
+.fp-btn:hover {
+  transform: scale(1.05);
+  background-color: #222;
+}
+
+/* ====== TOOLBAR ====== */
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 15px;
+  background: #fff;
+  border-bottom: 2px solid #ccc;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+#toolbar label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+#toolbar input[type="color"] {
+  border: none;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  padding: 0;
+}
+
+#brushSize {
+  padding: 5px;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* Boutons outils */
+.tool-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #eee;
+  font-size: 14px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.tool-btn:hover {
+  background: #ddd;
+  transform: scale(1.05);
+}
+
+.tool-btn.active {
+  background: mediumpurple;
+  color: white;
+  font-weight: bold;
+}
+
+/* Boutons pastilles couleurs (optionnels en plus du color picker) */
+.color-btn {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+}
+.color-btn:hover {
+  transform: scale(1.1);
+}
